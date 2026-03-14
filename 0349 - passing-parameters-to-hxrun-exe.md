@@ -36,42 +36,42 @@ Otherwise, scheduler software can pass parameters to a method from a workflow, b
 ## [Reply #5] Samuel Mohler (@smohler)
 *Posted: 2022-09-13T14:24:28.777Z*
 
-Are there any plans in VENUS 5 to allow the passage of parameters or will this l always be an additional cost to purchase scheduling software.
+~~Are there any plans in VENUS 5 to allow the passage of parameters or will this l always be an additional cost to purchase scheduling software.~~
 
-This would be **suuuuuuuuuper** amazing for automated testing of method versions. If I can pass parameters to a method I can automate the passage of those parameters and for every new version check if some combination of inputs creates unforseen bugs.
+~~This would be **suuuuuuuuuper** amazing for automated testing of method versions. If I can pass parameters to a method I can automate the passage of those parameters and for every new version check if some combination of inputs creates unforseen bugs.~~
 
 ---
 
-## [Reply #6] Eric Sindelar (@EricSindelar_Hamilton)
+## ~~[Reply #6] Eric Sindelar (@EricSindelar_Hamilton)~~
 *Posted: 2022-09-13T14:54:18.910Z*
 
-For VENUS five, installers for Scheduler and TADM are included.
+~~For VENUS five, installers for Scheduler and TADM are included.~~
 
-But you don’t need scheduler to pass parameters from external files (csv, xls, json, etc.) or a database. You can do that within standard VENUS using the default file commands or libraries.
+~~But you don’t need scheduler to pass parameters from external files (csv, xls, json, etc.) or a database. You can do that within standard VENUS using the default file commands or libraries.~~
 
 ---
 
-## [Reply #7] Gareth Price (@Gareth)
+## ~~[Reply #7] Gareth Price (@Gareth)~~
 *Posted: 2022-09-13T15:00:09.380Z*
 
-Thanks Eric.
+~~Thanks Eric.~~
 
-Unfortunately that won’t be what I need, though. The file I am asking the user to select is a worklist- this is custom for each run… I need to be able to send test worklists to the method to use instead of showing a dialog to allow the user to choose, if that makes any sense…
+~~Unfortunately that won’t be what I need, though. The file I am asking the user to select is a worklist- this is custom for each run… I need to be able to send test worklists to the method to use instead of showing a dialog to allow the user to choose, if that makes any sense…~~
 
 ---
 
-## [Reply #8] Gareth Price (@Gareth)
+## ~~[Reply #8] Gareth Price (@Gareth)~~
 *Posted: 2022-09-13T15:01:40.521Z*
 
-![](images/349_001_1250_2.png) smohler:
+~~![](images/349_001_1250_2.png) smohler:~~
 
-> This would be **suuuuuuuuuper** amazing for automated testing of method versions. If I can pass parameters to a method I can automate the passage of those parameters and for every new version check if some combination of inputs creates unforseen bugs.
+~~> This would be **suuuuuuuuuper** amazing for automated testing of method versions. If I can pass parameters to a method I can automate the passage of those parameters and for every new version check if some combination of inputs creates unforseen bugs.~~
 
-This here is exactly what I’m trying to do ![:slight_smile:](https://labautomation.io/images/emoji/twitter/slight_smile.png?v=12 ":slight_smile:")
+~~This here is exactly what I’m trying to do ![:slight_smile:](https://labautomation.io/images/emoji/twitter/slight_smile.png?v=12 ":slight_smile:")~~
 
 ---
 
-## [Reply #9] Samuel Mohler (@smohler)
+## ~~[Reply #9] Samuel Mohler (@smohler)~~
 *Posted: 2022-09-13T15:14:31.601Z*
 
 @gwp tried using the `FileDirectoryLibrary` to loop over a large set of example worklist but the library function `GetFilesInDirectory` didn’t work. I kept getting an invalid class string error even though I followed the docs on the input types.
@@ -99,33 +99,33 @@ Sorry, I should also point out that the Directory.hsl library in the HSL Extensi
 
 ---
 
-## [Reply #13] Samuel Mohler (@smohler)
+## ~~[Reply #13] Samuel Mohler (@smohler)~~
 *Posted: 2022-09-13T15:48:27.592Z*
 
-[![Screen Shot 2022-09-13 at 11.46.27 AM](images/349_001_fda8946e63ce7aab4f706c8e6573fe78a71a93a3_2_690x276.png)
+~~[![Screen Shot 2022-09-13 at 11.46.27 AM](images/349_001_fda8946e63ce7aab4f706c8e6573fe78a71a93a3_2_690x276.png)~~
 
-Screen Shot 2022-09-13 at 11.46.27 AM1254×502 232 KB](images/349_001_fda8946e63ce7aab4f706c8e6573fe78a71a93a3_2_690x276.png "Screen Shot 2022-09-13 at 11.46.27 AM")
+~~Screen Shot 2022-09-13 at 11.46.27 AM1254×502 232 KB](images/349_001_fda8946e63ce7aab4f706c8e6573fe78a71a93a3_2_690x276.png "Screen Shot 2022-09-13 at 11.46.27 AM")~~
 
   
-[@EricSindelar\_Hamilton](/u/ericsindelar_hamilton) found an error in the docs that holding me up me up. It needs to be **“\*.txt”**\* instead of **“.txt”** for the filter command.
+~~[@EricSindelar\_Hamilton](/u/ericsindelar_hamilton) found an error in the docs that holding me up me up. It needs to be **“\*.txt”**\* instead of **“.txt”** for the filter command.~~
 
 ---
 
-## [Reply #14] DanHartman_Hamilton (@DanHartman_Hamilton)
+## ~~[Reply #14] DanHartman_Hamilton (@DanHartman_Hamilton)~~
 *Posted: 2022-09-13T15:55:26.940Z*
 
-While it isn’t possible to directly pass a parameter to a method by way of the Executor class, the parameter file Eric mentioned at the start achieves the same thing. The file could be as simple as a text file sitting in a designated location (i.e. “HAMILTON\Parameter Files”) that only has one line of information, that being the file path of the worklist for the run. When the method starts, it opens this file and reads in the one line to be stored in your worklist variable, then everything proceeds as normal.
+~~While it isn’t possible to directly pass a parameter to a method by way of the Executor class, the parameter file Eric mentioned at the start achieves the same thing. The file could be as simple as a text file sitting in a designated location (i.e. “HAMILTON\Parameter Files”) that only has one line of information, that being the file path of the worklist for the run. When the method starts, it opens this file and reads in the one line to be stored in your worklist variable, then everything proceeds as normal.~~
 
-The added functionality you need is something to change the name of the worklist in the parameter file. This could be as simple as a user opening and changing the worklist file path manually, or using a different software tool to change it automatically. Your automated setup would need a way to change the file path either way, however in this case it needs to handle writing to a file instead of passing the information as a method parameter.
+~~The added functionality you need is something to change the name of the worklist in the parameter file. This could be as simple as a user opening and changing the worklist file path manually, or using a different software tool to change it automatically. Your automated setup would need a way to change the file path either way, however in this case it needs to handle writing to a file instead of passing the information as a method parameter.~~
 
-We use this technique when working with third-party integration software to send/receive information between the integration software and VENUS during runtime.
+~~We use this technique when working with third-party integration software to send/receive information between the integration software and VENUS during runtime.~~
 
 ---
 
-## [Reply #15] William Cunningham (@WilliamCham_Hamilton)
+## ~~[Reply #15] William Cunningham (@WilliamCham_Hamilton)~~
 *Posted: 2022-09-13T16:28:19.985Z*
 
-Hi all,
+~~Hi all,~~
 
 Just to add to Dan’s response, yes, it would likely require some kind of a “Developer Mode” switch within your Method or at the very least a “GetSimulationMode” condition, to determine whether to use the user input or the “parameter file.” As for editing the value of the file, at least in a Windows environment it’s pretty straightforward writing a line to a text file, and the Method can delete the file if needed after reading it.
 
@@ -147,20 +147,20 @@ Im happy to show how to do this (or any other unique method request) in PyHamilt
 ## [Reply #17] Martin (@Martin)
 *Posted: 2022-09-13T17:38:25.176Z*
 
-For me it sounds like [@Gareth](/u/gareth) just needs the parameters for the command line to start a method with HxRun.exe immediately (without loading the file within HxRun and hit the start button).  
-This can already be done in Venus 4.5, e.g. with a desktop shortcut or command line using
+~~For me it sounds like [@Gareth](/u/gareth) just needs the parameters for the command line to start a method with HxRun.exe immediately (without loading the file within HxRun and hit the start button).  ~~
+~~This can already be done in Venus 4.5, e.g. with a desktop shortcut or command line using~~
 
-“C:\Program Files (x86)\Hamilton\Bin\Hxrun.exe” " -
+~~“C:\Program Files (x86)\Hamilton\Bin\Hxrun.exe” " -~~
 
-parameters can be  
--t meaning that HxRun terminates after the run  
-there are more, but I dont have them in mind. Will look it up tomorrow. One is to run HxRun minimized, maybe you need a parameter to immediately start. Will let you know tomorrow.
+~~parameters can be  ~~
+~~-t meaning that HxRun terminates after the run  ~~
+~~there are more, but I dont have them in mind. Will look it up tomorrow. One is to run HxRun minimized, maybe you need a parameter to immediately start. Will let you know tomorrow.~~
 
-Since you talked about testing: There is a Unit Test tool to test Hamilton submethods. It is called Vector Unittest Framework. Maybe it is just what you are currently setting up.
+~~Since you talked about testing: There is a Unit Test tool to test Hamilton submethods. It is called Vector Unittest Framework. Maybe it is just what you are currently setting up.~~
 
 ---
 
-## [Reply #18] bowlineknot (@bowlineknot)
+## ~~[Reply #18] bowlineknot (@bowlineknot)~~
 *Posted: 2022-09-13T18:41:36.212Z*
 
 Oh, that’s super interesting that there’s a unit test tool. Do you have more information on the Vector Unit test Framework?
@@ -174,11 +174,11 @@ Good lord this would be the dream right. But you cannot pass a parameter to a me
 
 I guess this would mean though you’d need to beable to install VENUS in some sort of docker container thought and run in a headless mode. ![:thinking:](https://labautomation.io/images/emoji/twitter/thinking.png?v=12 ":thinking:")
 
-Just spit balling now
+~~Just spit balling now~~
 
 ---
 
-## [Reply #20] Gareth Price (@Gareth)
+## ~~[Reply #20] Gareth Price (@Gareth)~~
 *Posted: 2022-09-14T09:12:17.938Z*
 
 I know about the /t /r arguments, this is more about passing custom arguments to the method rather than those few to the run control.
@@ -233,30 +233,30 @@ Is there a way to launch HxRun in simulation mode using flags like -r and -t ? T
 
 ---
 
-## [Reply #27] Matthew Smith (@MatthewSmith_Hamilton)
+## ~~[Reply #27] Matthew Smith (@MatthewSmith_Hamilton)~~
 *Posted: 2025-09-02T17:48:27.584Z*
 
-Hi [@weiyolan](/u/weiyolan), launching HxRun in simulation or not in simulation based on an external call is not very easy to do prior to Venus 6. I do not know of any simulation flags like those you mentioned, but I do know we did with the method manager 2 that was released a few years ago. I would have to dig through it to figure out how exactly it controlled the simulation toggle.
+~~Hi [@weiyolan](/u/weiyolan), launching HxRun in simulation or not in simulation based on an external call is not very easy to do prior to Venus 6. I do not know of any simulation flags like those you mentioned, but I do know we did with the method manager 2 that was released a few years ago. I would have to dig through it to figure out how exactly it controlled the simulation toggle.~~
 
-As far as the command line options go, this is all that I am aware of:  
-[[drive:]path]filename: Specifies the method file to open. Go to Method File Types for valid file extensions. If no path or a relative path is specified, the base path is the default methods path.  
--r: Run method immediately.  
--t: Run method immediately and terminate when method is complete.  
--c: Execute HxRun from an editor.  
--minimized: The window is minimized to the taskbar.
+~~As far as the command line options go, this is all that I am aware of:  ~~
+~~[[drive:]path]filename: Specifies the method file to open. Go to Method File Types for valid file extensions. If no path or a relative path is specified, the base path is the default methods path.  ~~
+~~-r: Run method immediately.  ~~
+~~-t: Run method immediately and terminate when method is complete.  ~~
+~~-c: Execute HxRun from an editor.  ~~
+~~-minimized: The window is minimized to the taskbar.~~
 
-That being said, if you are using Venus 6 and have access to the Swagger ui then this can be done very easily. If you call your method to be started through Swagger then simulation is one of the input parameters for the load command:  
+~~That being said, if you are using Venus 6 and have access to the Swagger ui then this can be done very easily. If you call your method to be started through Swagger then simulation is one of the input parameters for the load command:  ~~
 
-[![image](images/349_001_2c3097169086efcdeb2b8dec8e2967a61329b330.png)
+~~[![image](images/349_001_2c3097169086efcdeb2b8dec8e2967a61329b330.png)~~
 
-image743×453 11.3 KB](images/349_001_2c3097169086efcdeb2b8dec8e2967a61329b330.png "image")
+~~image743×453 11.3 KB](images/349_001_2c3097169086efcdeb2b8dec8e2967a61329b330.png "image")~~
 
 ---
 
-## [Reply #28] max (@max)
+## ~~[Reply #28] max (@max)~~
 *Posted: 2025-09-04T05:25:32.764Z*
 
-would be interested to get to know how to toggle simulation mode prior to Venus 6 - so happy if you could look it up [@MatthewSmith\_Hamilton](/u/matthewsmith_hamilton)
+~~would be interested to get to know how to toggle simulation mode prior to Venus 6 - so happy if you could look it up [@MatthewSmith\_Hamilton](/u/matthewsmith_hamilton)~~
 
 ---
 

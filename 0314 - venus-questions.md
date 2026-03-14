@@ -138,33 +138,33 @@ Please refer to section 2.6.9 of the [operator’s manual](https://download.hami
 
 New question:
 
-Can you customize the icons for the functions of a custom library? If so, how?  
-For example, we typically see the green arrows.  
-![image](images/314_001_ce9c77225f810d12f63be5433359edcc73642f56.png)
+~~Can you customize the icons for the functions of a custom library? If so, how?  ~~
+~~For example, we typically see the green arrows.  ~~
+~~![image](images/314_001_ce9c77225f810d12f63be5433359edcc73642f56.png)~~
 
 ---
 
-## [Reply #12] hoai nguyen (@chips-a-hoai)
+## ~~[Reply #12] hoai nguyen (@chips-a-hoai)~~
 *Posted: 2022-09-26T20:13:24.311Z*
 
-it’s the .ico//.bmp file. you just have to name those files the same as your method and it has to be in the same method folder i believe.
+~~it’s the .ico//.bmp file. you just have to name those files the same as your method and it has to be in the same method folder i believe.~~
 
 ---
 
-## [Reply #13] bowlineknot (@bowlineknot)
+## ~~[Reply #13] bowlineknot (@bowlineknot)~~
 *Posted: 2022-09-26T21:07:27.205Z*
 
-Thanks for the info. As you said, it looks like this on a given Hamilton library:  
-![image](images/314_001_a24200aad3581057817e9e0309faebb5e9f88083.png)
+~~Thanks for the info. As you said, it looks like this on a given Hamilton library:  ~~
+~~![image](images/314_001_a24200aad3581057817e9e0309faebb5e9f88083.png)~~
 
-Any recommendations for a tool to create this .ico and .bmp files for the icons?
+~~Any recommendations for a tool to create this .ico and .bmp files for the icons?~~
 
 ---
 
-## [Reply #14] Samuel Mohler (@smohler)
+## ~~[Reply #14] Samuel Mohler (@smohler)~~
 *Posted: 2022-09-26T21:22:58.475Z*
 
-You can just import to MS Paint and save as a.bmp that is 25x25 pixels
+~~You can just import to MS Paint and save as a.bmp that is 25x25 pixels~~
 
 ---
 
@@ -263,39 +263,39 @@ Hello all! I’m curious whether there are any settings to control iSWAP motion 
 ## [Reply #23] Stefan Golas (@Stefan)
 *Posted: 2022-10-03T18:14:06.812Z*
 
-I have used firmware commands to slow-down the iSWAP for the purpose of transferring cells on a plate (very sensitive!) to and from an incubator.
+~~I have used firmware commands to slow-down the iSWAP for the purpose of transferring cells on a plate (very sensitive!) to and from an incubator.~~
 
-This looks roughly the same in Venus and PyHamilton, essentially you send FW commands to slow down the iswap, move the plate with the same command you usually use, and then send FW commands to return the iswap to normal speed. Here is some PyHamilton code that does that:
+~~This looks roughly the same in Venus and PyHamilton, essentially you send FW commands to slow down the iswap, move the plate with the same command you usually use, and then send FW commands to return the iswap to normal speed. Here is some PyHamilton code that does that:~~
 
-```
-slow_iswap_command_list=[{'FirmwareCommand':'R0AA','FirmwareParameter':'wv10000'},
-                         {'FirmwareCommand':'R0AA','FirmwareParameter':'wr020'},
-                         {'FirmwareCommand':'R0AA','FirmwareParameter':'tv10000'},
-                         {'FirmwareCommand':'R0AA','FirmwareParameter':'tr020'},
-                         {'FirmwareCommand':'C0AA','FirmwareParameter':'xe1/1'},
-                         {'FirmwareCommand':'R0YR','FirmwareParameter':'yv1000'},
-                         {'FirmwareCommand':'PXAA','FirmwareParameter':'yr1'},
-                         ]
+~~```~~
+~~slow_iswap_command_list=[{'FirmwareCommand':'R0AA','FirmwareParameter':'wv10000'},~~
+~~                         {'FirmwareCommand':'R0AA','FirmwareParameter':'wr020'},~~
+~~                         {'FirmwareCommand':'R0AA','FirmwareParameter':'tv10000'},~~
+~~                         {'FirmwareCommand':'R0AA','FirmwareParameter':'tr020'},~~
+~~                         {'FirmwareCommand':'C0AA','FirmwareParameter':'xe1/1'},~~
+~~                         {'FirmwareCommand':'R0YR','FirmwareParameter':'yv1000'},~~
+~~                         {'FirmwareCommand':'PXAA','FirmwareParameter':'yr1'},~~
+~~                         ]~~
 
-normal_iswap_command_list=[{'FirmwareCommand':'PXAA','FirmwareParameter':'yr4'},
-                         {'FirmwareCommand':'R0YR','FirmwareParameter':'yv5000'},
-                         {'FirmwareCommand':'C0AA','FirmwareParameter':'xe4/1'},
-                         {'FirmwareCommand':'R0AA','FirmwareParameter':'wv55000'},
-                         {'FirmwareCommand':'R0AA','FirmwareParameter':'wr170'},
-                         {'FirmwareCommand':'R0AA','FirmwareParameter':'tv45000'},
-                         {'FirmwareCommand':'R0AA','FirmwareParameter':'tr145'},
-                         ]
+~~normal_iswap_command_list=[{'FirmwareCommand':'PXAA','FirmwareParameter':'yr4'},~~
+~~                         {'FirmwareCommand':'R0YR','FirmwareParameter':'yv5000'},~~
+~~                         {'FirmwareCommand':'C0AA','FirmwareParameter':'xe4/1'},~~
+~~                         {'FirmwareCommand':'R0AA','FirmwareParameter':'wv55000'},~~
+~~                         {'FirmwareCommand':'R0AA','FirmwareParameter':'wr170'},~~
+~~                         {'FirmwareCommand':'R0AA','FirmwareParameter':'tv45000'},~~
+~~                         {'FirmwareCommand':'R0AA','FirmwareParameter':'tr145'},~~
+~~                         ]~~
 
-def firmware_command(ham_int, firmware_command_list):
-    cid = ham_int.send_command(FIRMWARECOMMAND, FirmwareCommandList=firmware_command_list)
-    ham_int.wait_on_response(cid, raise_first_exception=True, timeout=120)
+~~def firmware_command(ham_int, firmware_command_list):~~
+~~    cid = ham_int.send_command(FIRMWARECOMMAND, FirmwareCommandList=firmware_command_list)~~
+~~    ham_int.wait_on_response(cid, raise_first_exception=True, timeout=120)~~
 
-def slow_iswap_firmware(ham_int):
-    firmware_command(ham_int, slow_iswap_command_list)
+~~def slow_iswap_firmware(ham_int):~~
+~~    firmware_command(ham_int, slow_iswap_command_list)~~
 
-def normal_iswap_firmware(ham_int):
-    firmware_command(ham_int, normal_iswap_command_list)
-```
+~~def normal_iswap_firmware(ham_int):~~
+~~    firmware_command(ham_int, normal_iswap_command_list)~~
+~~```~~
 
 You can just use the send firmware function with these exact strings in Venus, you don’t have to use PyHamilton here.
 
@@ -384,68 +384,68 @@ Long story, short though, you need to be mindful when using cLLD and the 96 Prob
 ## [Reply #31] Nick Healy (@NickHealy_Hamilton)
 *Posted: 2022-10-04T22:42:36.700Z*
 
-[@chips-a-hoai](/u/chips-a-hoai) If the intention is to merge the contents of two existing csv files into a new csv file, this can be done without a SQL command altogether. Instead, because of the simple underlying formatting of a csv file, you can use VENUS to process a csv file as an ASCII file, where it will process the raw data, per the schema of the csv file. So instead of an excel formatted table, the data fields are processed as comma delimited strings.
+~~[@chips-a-hoai](/u/chips-a-hoai) If the intention is to merge the contents of two existing csv files into a new csv file, this can be done without a SQL command altogether. Instead, because of the simple underlying formatting of a csv file, you can use VENUS to process a csv file as an ASCII file, where it will process the raw data, per the schema of the csv file. So instead of an excel formatted table, the data fields are processed as comma delimited strings.~~
 
-![image](images/314_001_e1172c9c46ff1edabf34c21fcb45743f213327dc.png)
+~~![image](images/314_001_e1172c9c46ff1edabf34c21fcb45743f213327dc.png)~~
 
-Here is a snip of a very simple test method that would accomplish the general approach. This will handle csv files with varied numbers of columns, without needing to redefine the table schema contents, as per typical VENUS file open commands, which must match and expected schema of headers and contents.
+~~Here is a snip of a very simple test method that would accomplish the general approach. This will handle csv files with varied numbers of columns, without needing to redefine the table schema contents, as per typical VENUS file open commands, which must match and expected schema of headers and contents.~~
 
-[![image](images/314_002_dff8fd5a408d22037c8f9633ca396e62b6e4498f.png)
+~~[![image](images/314_002_dff8fd5a408d22037c8f9633ca396e62b6e4498f.png)~~
 
-image853×693 52.5 KB](images/314_002_dff8fd5a408d22037c8f9633ca396e62b6e4498f.png "image")
+~~image853×693 52.5 KB](images/314_002_dff8fd5a408d22037c8f9633ca396e62b6e4498f.png "image")~~
 
-You would just use any preferred means of populating the variables for the various file paths with actual desired paths.
+~~You would just use any preferred means of populating the variables for the various file paths with actual desired paths.~~
 
-Use the general file open commands under open mode ASCII for the two files you wish to read from and merge, and the new file you want to create. Use can use Append mode for all files.
+~~Use the general file open commands under open mode ASCII for the two files you wish to read from and merge, and the new file you want to create. Use can use Append mode for all files.~~
 
-![ASCII file open](images/314_003_b061162e314ffb6ae7d7c169fd3c1ff3ad3c7f95.png)
+~~![ASCII file open](images/314_003_b061162e314ffb6ae7d7c169fd3c1ff3ad3c7f95.png)~~
 
-Without additional preprocessing or data criteria, this approach would generally assume that you are merging tables of equal size (rows), so loop over one of the source files.
+~~Without additional preprocessing or data criteria, this approach would generally assume that you are merging tables of equal size (rows), so loop over one of the source files.~~
 
-[![Read file loop](images/314_004_7202c454b1c855217709d9767dacc946bcd32622.png)
+~~[![Read file loop](images/314_004_7202c454b1c855217709d9767dacc946bcd32622.png)~~
 
-Read file loop675×715 10.2 KB](images/314_004_7202c454b1c855217709d9767dacc946bcd32622.png "Read file loop")
+~~Read file loop675×715 10.2 KB](images/314_004_7202c454b1c855217709d9767dacc946bcd32622.png "Read file loop")~~
 
-Once you have obtained your comma delimited data strings (read/write parameter from the file open command) by reading both of the source files, you can split the strings based on the comma delimiter into an array, where each element of the returned array would correspond to the data contained in the cell of the original csv. Note that this technique will force variable types for all data variable to string type, if they weren’t already. This function is found in the string library, which can be obtained by installing the HSLExtensions library linked by [@EricSindelar\_Hamilton](/u/ericsindelar_hamilton) in the VENUS libraries thread.
+~~Once you have obtained your comma delimited data strings (read/write parameter from the file open command) by reading both of the source files, you can split the strings based on the comma delimiter into an array, where each element of the returned array would correspond to the data contained in the cell of the original csv. Note that this technique will force variable types for all data variable to string type, if they weren’t already. This function is found in the string library, which can be obtained by installing the HSLExtensions library linked by [@EricSindelar\_Hamilton](/u/ericsindelar_hamilton) in the VENUS libraries thread.~~
 
-[![Split](images/314_005_9567cd58ff0555a7a9d88a0699070342fc629d81.png)
+~~[![Split](images/314_005_9567cd58ff0555a7a9d88a0699070342fc629d81.png)~~
 
-Split833×343 14.9 KB](images/314_005_9567cd58ff0555a7a9d88a0699070342fc629d81.png "Split")
+~~Split833×343 14.9 KB](images/314_005_9567cd58ff0555a7a9d88a0699070342fc629d81.png "Split")~~
 
-Once you have generated both arrays, you can merge them into a single array in the order of your choosing using the array concatenation function of the Array library. Again, this library will install when installing HSLExtensions.
+~~Once you have generated both arrays, you can merge them into a single array in the order of your choosing using the array concatenation function of the Array library. Again, this library will install when installing HSLExtensions.~~
 
-[![Array concat](images/314_006_cf404404a48301a24e966144d97f8e997b16adf9.png)
+~~[![Array concat](images/314_006_cf404404a48301a24e966144d97f8e997b16adf9.png)~~
 
-Array concat871×504 21 KB](images/314_006_cf404404a48301a24e966144d97f8e997b16adf9.png "Array concat")
+~~Array concat871×504 21 KB](images/314_006_cf404404a48301a24e966144d97f8e997b16adf9.png "Array concat")~~
 
-Finally you can convert this array of merges data back to a comma delimited string, using the join with delimiter function present in the string library. Return this variable as the read/write variable of your new file.
+~~Finally you can convert this array of merges data back to a comma delimited string, using the join with delimiter function present in the string library. Return this variable as the read/write variable of your new file.~~
 
-[![Join](images/314_007_26291435c9e8be66e2767823fa07d064048d3d24.png)
+~~[![Join](images/314_007_26291435c9e8be66e2767823fa07d064048d3d24.png)~~
 
-Join895×526 24 KB](images/314_007_26291435c9e8be66e2767823fa07d064048d3d24.png "Join")
+~~Join895×526 24 KB](images/314_007_26291435c9e8be66e2767823fa07d064048d3d24.png "Join")~~
 
-Since we are processing as ASCII, use the HSLString library (a different string processing library that installs default with VENUS) to concatenate a “\n” to your write variable, before writing your merged data to your file. This will prompt a new line for the next write event (row).
+~~Since we are processing as ASCII, use the HSLString library (a different string processing library that installs default with VENUS) to concatenate a “\n” to your write variable, before writing your merged data to your file. This will prompt a new line for the next write event (row).~~
 
-[![Concat string](images/314_008_0a94682a32c7241bc1df6817bdb592e30b076bfc.png)
+~~[![Concat string](images/314_008_0a94682a32c7241bc1df6817bdb592e30b076bfc.png)~~
 
-Concat string863×276 13.5 KB](images/314_008_0a94682a32c7241bc1df6817bdb592e30b076bfc.png "Concat string")
+~~Concat string863×276 13.5 KB](images/314_008_0a94682a32c7241bc1df6817bdb592e30b076bfc.png "Concat string")~~
 
-This will yield a csv merged file. Hope this helps!
+~~This will yield a csv merged file. Hope this helps!~~
 
 ---
 
 ## [Reply #32] Jason DesRosiers (@JDesRo)
 *Posted: 2022-10-05T12:47:37.811Z*
 
-When sending firmware commands that edit movement speed parameters it is important to note, that if the system is shut off before the parameters are switched back, the system will retain this modified value when switched back on. This is not uncommon for the Iswap to have a bad pickup for one reason or another and the user shuts off the power to avoid a crash. I’ve also seen this with people modifying the X-arm travel speed which you can imagine would also be a pretty big issue. Edit: Also note that this is only the case with **“SOME”** of the parameters that can be changed.
+~~When sending firmware commands that edit movement speed parameters it is important to note, that if the system is shut off before the parameters are switched back, the system will retain this modified value when switched back on. This is not uncommon for the Iswap to have a bad pickup for one reason or another and the user shuts off the power to avoid a crash. I’ve also seen this with people modifying the X-arm travel speed which you can imagine would also be a pretty big issue. Edit: Also note that this is only the case with **“SOME”** of the parameters that can be changed.~~
 
-I would recommend that any method that uses these types of firmware commands also has a check on startup of the method to “verify” that the values are at the default setting and if not the function should reset them.
+~~I would recommend that any method that uses these types of firmware commands also has a check on startup of the method to “verify” that the values are at the default setting and if not the function should reset them.~~
 
-Hope this helps!
+~~Hope this helps!~~
 
 ---
 
-## [Reply #33] hoai nguyen (@chips-a-hoai)
+## ~~[Reply #33] hoai nguyen (@chips-a-hoai)~~
 *Posted: 2022-10-05T14:46:11.130Z*
 
 Thanks Nick.  
@@ -458,17 +458,17 @@ I guess I should have clarified my question. I was looking for an option to perf
 
 Hello [@chips-a-hoai](/u/chips-a-hoai),
 
-I have been able to use **INNER JOIN** for two sheets on the same Excel document, but I don’t think it’s viable for two different CSV files due to the **File:Open** command having to point to one single specific target File - I would have to test further to completely eliminate the possibility using more complex approaches, such as **Connection Strings**. You could possibly read both CSV files, write each to separate sheets of a new XLS file, then run the **INNER JOIN** on that Excel document. Seems a bit of a roundabout way, but it is likely the closest result to your original request.
+~~I have been able to use **INNER JOIN** for two sheets on the same Excel document, but I don’t think it’s viable for two different CSV files due to the **File:Open** command having to point to one single specific target File - I would have to test further to completely eliminate the possibility using more complex approaches, such as **Connection Strings**. You could possibly read both CSV files, write each to separate sheets of a new XLS file, then run the **INNER JOIN** on that Excel document. Seems a bit of a roundabout way, but it is likely the closest result to your original request.~~
 
-Here is a rough example of how I achieved the use of an **INNER JOIN** in an Excel file (please forgive the poor programming practices, this was a quick test ![:slight_smile:](https://labautomation.io/images/emoji/twitter/slight_smile.png?v=12 ":slight_smile:") ):
+~~Here is a rough example of how I achieved the use of an **INNER JOIN** in an Excel file (please forgive the poor programming practices, this was a quick test ![:slight_smile:](https://labautomation.io/images/emoji/twitter/slight_smile.png?v=12 ":slight_smile:") ):~~
 
-[![2022-10-05_08-47-04](images/314_001_447f8130f78f4c135bbe7f5b0982e04b6a49300e.png)
+~~[![2022-10-05_08-47-04](images/314_001_447f8130f78f4c135bbe7f5b0982e04b6a49300e.png)~~
 
-2022-10-05\_08-47-04758×354 23.4 KB](images/314_001_447f8130f78f4c135bbe7f5b0982e04b6a49300e.png "2022-10-05_08-47-04")
+~~2022-10-05\_08-47-04758×354 23.4 KB](images/314_001_447f8130f78f4c135bbe7f5b0982e04b6a49300e.png "2022-10-05_08-47-04")~~
 
-Here is the command string as text:
+~~Here is the command string as text:~~
 
-**“SELECT [Sheet1$].[ID], [Value1], [Value2] FROM [Sheet1$] INNER JOIN [Sheet2$] ON [Sheet1$].[ID] = [Sheet2$].[ID]”**
+~~**“SELECT [Sheet1$].[ID], [Value1], [Value2] FROM [Sheet1$] INNER JOIN [Sheet2$] ON [Sheet1$].[ID] = [Sheet2$].[ID]”**~~
 
 ~William
 
@@ -477,43 +477,43 @@ Here is the command string as text:
 ## [Reply #35] William Cunningham (@WilliamCham_Hamilton)
 *Posted: 2022-10-06T18:14:54.488Z*
 
-Hi all,
+~~Hi all,~~
 
-Since it has been brought up for some of the questions here, I wanted to take a moment to further clarify use of FW Commands to overwrite Firmware parameters on STARline instruments. While there are a number of Firmware parameters that are saved and committed to persistent memory instead of volatile memory, most of the commands discussed in this thread **will reset back to default if the instrument is power cycled** and will not persist beyond power loss. This requires a complete loss of power - if the power switch is quickly flicked off and back on or you have a brief “brown-out,” that may not be enough time for the values to be cleared. Just to make sure, we tested the following commands on our end to confirm they are reset after a power cycle:
+~~Since it has been brought up for some of the questions here, I wanted to take a moment to further clarify use of FW Commands to overwrite Firmware parameters on STARline instruments. While there are a number of Firmware parameters that are saved and committed to persistent memory instead of volatile memory, most of the commands discussed in this thread **will reset back to default if the instrument is power cycled** and will not persist beyond power loss. This requires a complete loss of power - if the power switch is quickly flicked off and back on or you have a brief “brown-out,” that may not be enough time for the values to be cleared. Just to make sure, we tested the following commands on our end to confirm they are reset after a power cycle:~~
 
-Firmware Command: R0AA, Firmware Parameter: wv  
-Firmware Command: R0AA, Firmware Parameter: wr  
-Firmware Command: R0AA, Firmware Parameter: tv  
-Firmware Command: R0AA, Firmware Parameter: tr  
-Firmware Command: R0AA, Firmware Parameter: gv  
-Firmware Command: R0AA, Firmware Parameter: gr  
-Firmware Command: R0AA, Firmware Parameter: zv  
-Firmware Command: R0AA, Firmware Parameter: zr  
-Firmware Command: C0AA, Firmware Parameter: xe  
-Firmware Command: R0YR, Firmware Parameter: yv  
-Firmware Command: PXAA, Firmware Parameter: yr  
-Firmware Command: PXAA, Firmware Parameter: yv  
-Firmware Command: PXAA, Firmware Parameter: zr  
-Firmware Command: PXAA, Firmware Parameter: zv  
-Firmware Command: H0AA, Firmware Parameter: yr  
-Firmware Command: H0AA, Firmware Parameter: yv  
-Firmware Command: H0AA, Firmware Parameter: zr  
-Firmware Command: H0AA, Firmware Parameter: zv
+~~Firmware Command: R0AA, Firmware Parameter: wv  ~~
+~~Firmware Command: R0AA, Firmware Parameter: wr  ~~
+~~Firmware Command: R0AA, Firmware Parameter: tv  ~~
+~~Firmware Command: R0AA, Firmware Parameter: tr  ~~
+~~Firmware Command: R0AA, Firmware Parameter: gv  ~~
+~~Firmware Command: R0AA, Firmware Parameter: gr  ~~
+~~Firmware Command: R0AA, Firmware Parameter: zv  ~~
+~~Firmware Command: R0AA, Firmware Parameter: zr  ~~
+~~Firmware Command: C0AA, Firmware Parameter: xe  ~~
+~~Firmware Command: R0YR, Firmware Parameter: yv  ~~
+~~Firmware Command: PXAA, Firmware Parameter: yr  ~~
+~~Firmware Command: PXAA, Firmware Parameter: yv  ~~
+~~Firmware Command: PXAA, Firmware Parameter: zr  ~~
+~~Firmware Command: PXAA, Firmware Parameter: zv  ~~
+~~Firmware Command: H0AA, Firmware Parameter: yr  ~~
+~~Firmware Command: H0AA, Firmware Parameter: yv  ~~
+~~Firmware Command: H0AA, Firmware Parameter: zr  ~~
+~~Firmware Command: H0AA, Firmware Parameter: zv~~
 
-This is an incomplete list, and there are some parameters that won’t reset on a power cycle, mostly in terms of system features, such as MAD or TADM. **It is best practice to reset any and all of these values back to their original values once you are done with that particular behavior in your script**. Relying on a power cycle to reset those values would not be advised, however, if you do power cycle your instrument and still see some of these parameters running at a slowed/accelerated value, it might warrant taking a look through the script to make sure it isn’t accidentally setting these values somewhere unintended.
+~~This is an incomplete list, and there are some parameters that won’t reset on a power cycle, mostly in terms of system features, such as MAD or TADM. **It is best practice to reset any and all of these values back to their original values once you are done with that particular behavior in your script**. Relying on a power cycle to reset those values would not be advised, however, if you do power cycle your instrument and still see some of these parameters running at a slowed/accelerated value, it might warrant taking a look through the script to make sure it isn’t accidentally setting these values somewhere unintended.~~
 
-Hopefully this helps with troubleshooting efforts if you find yourself running into inexplicable persistence of parameter overwrite calls.
+~~Hopefully this helps with troubleshooting efforts if you find yourself running into inexplicable persistence of parameter overwrite calls.~~
 
-~William
+~~\~William~~
 
 ---
 
-## [Reply #36] Jason DesRosiers (@JDesRo)
+## ~~[Reply #36] Jason DesRosiers (@JDesRo)~~
 *Posted: 2022-10-06T21:14:12.556Z*
 
-Excellent clarification on the parameters! I modified my post to reflect that persistency is not an issue with every parameter.
+~~Excellent clarification on the parameters! I modified my post to reflect that persistency is not an issue with every parameter.~~
 
-Do you have a deeper explanation as to why some hang around and some do not? Just curious.
+~~Do you have a deeper explanation as to why some hang around and some do not? Just curious.~~
 
 ---
 
@@ -556,17 +556,17 @@ Additionally, can you please provide the version of the Inheco TEC Driver being 
 
 Hi [@Automation](/u/automation),
 
-One of our colleagues confirmed that in one of the newer Inheco TEC libraries the variable used to assign **o\_strErrorCode** within your Method needs to be initialized as an empty string to set the data type before calling SetTargetTemperature.
+~~One of our colleagues confirmed that in one of the newer Inheco TEC libraries the variable used to assign **o\_strErrorCode** within your Method needs to be initialized as an empty string to set the data type before calling SetTargetTemperature.~~
 
-[![MicrosoftTeams-image (1)](images/314_001_9fbf9ef4c8c7e16e2c3b6878998f12179ce12bdb.png)
+~~[![MicrosoftTeams-image (1)](images/314_001_9fbf9ef4c8c7e16e2c3b6878998f12179ce12bdb.png)~~
 
-MicrosoftTeams-image (1)781×488 19.9 KB](images/314_001_9fbf9ef4c8c7e16e2c3b6878998f12179ce12bdb.png "MicrosoftTeams-image (1)")
+~~MicrosoftTeams-image (1)781×488 19.9 KB](images/314_001_9fbf9ef4c8c7e16e2c3b6878998f12179ce12bdb.png "MicrosoftTeams-image (1)")~~
 
-Setting your variable to “” (l\_strErrorCode = “”) anywhere in your Method prior to the call would do the job.
+~~Setting your variable to “” (l\_strErrorCode = “”) anywhere in your Method prior to the call would do the job.~~
 
-Please let us know if you continue seeing this issue after implementing this.
+~~Please let us know if you continue seeing this issue after implementing this.~~
 
-~ William
+~~\~ William~~
 
 ---
 
@@ -746,13 +746,13 @@ hslcode2281×81 15.6 KB](images/314_002_acc5976f070e7de89afde9991c2d25d1559a9e17
 ## [Reply #58] Nick Healy (@NickHealy_Hamilton)
 *Posted: 2022-10-17T22:06:42.766Z*
 
-[@max\_gildemeister](/u/max_gildemeister) - If you have checksum verification disabled, you should be able to delete that line (the last line of the HSL file is the checksum) and save. When reopening via HSL editor, the checksum should be automatically recreated and updated.
+~~[@max\_gildemeister](/u/max_gildemeister) - If you have checksum verification disabled, you should be able to delete that line (the last line of the HSL file is the checksum) and save. When reopening via HSL editor, the checksum should be automatically recreated and updated.~~
 
-Checksum verification can be toggled via the security settings in your system configuration editor  
+~~Checksum verification can be toggled via the security settings in your system configuration editor  ~~
 
-[![image](images/314_001_5d31cf153aecb49e2d1a1081361dc533db8df198_2_690x172.png)
+~~[![image](images/314_001_5d31cf153aecb49e2d1a1081361dc533db8df198_2_690x172.png)~~
 
-image1217×304 67.7 KB](images/314_001_5d31cf153aecb49e2d1a1081361dc533db8df198_2_690x172.png "image")
+~~image1217×304 67.7 KB](images/314_001_5d31cf153aecb49e2d1a1081361dc533db8df198_2_690x172.png "image")~~
 
 ---
 
@@ -994,33 +994,33 @@ Thanks [@NickHealy\_Hamilton](/u/nickhealy_hamilton), this is very helpful. Look
 
 ---
 
-## [Reply #75] Benjamin Wohl (@benjaminwohl)
+## ~~[Reply #75] Benjamin Wohl (@benjaminwohl)~~
 *Posted: 2022-11-02T13:52:03.058Z*
 
-Is there a way to send firmware commands without tracing?  
-I want to send about 160 firmware commands in quick succession (they only pull data) and it takes quite some time for it run, which I think is mainly due to the tracing.
+~~Is there a way to send firmware commands without tracing?  ~~
+~~I want to send about 160 firmware commands in quick succession (they only pull data) and it takes quite some time for it run, which I think is mainly due to the tracing.~~
 
 ---
 
-## [Reply #76] Nick Healy (@NickHealy_Hamilton)
+## ~~[Reply #76] Nick Healy (@NickHealy_Hamilton)~~
 *Posted: 2022-11-02T14:12:03.387Z*
 
-[@benjaminwohl](/u/benjaminwohl) - The run tracing action of VENUS firmware commands is built in at low levels, and cannot be turned off or disabled. This was likely done to ensure that in cases where custom firmware commands are implemented, it is always visible/documented, as tapping into lower level commands can circumvent measures that protect the system and could cause damage if misused.
+~~[@benjaminwohl](/u/benjaminwohl) - The run tracing action of VENUS firmware commands is built in at low levels, and cannot be turned off or disabled. This was likely done to ensure that in cases where custom firmware commands are implemented, it is always visible/documented, as tapping into lower level commands can circumvent measures that protect the system and could cause damage if misused.~~
 
-While this is not a typical concern when querying data out of FW, the trace requirement is still applied.
+~~While this is not a typical concern when querying data out of FW, the trace requirement is still applied.~~
 
-During runtime, you can close or minimize the trace view to prevent the slowdown caused by the sudden uptick in traces.
+~~During runtime, you can close or minimize the trace view to prevent the slowdown caused by the sudden uptick in traces.~~
 
 ---
 
-## [Reply #77] Eric Sindelar (@EricSindelar_Hamilton)
+## ~~[Reply #77] Eric Sindelar (@EricSindelar_Hamilton)~~
 *Posted: 2022-11-02T14:56:50.904Z*
 
-Disabling the Method View in the run control can also help prevent the slowdown during execution.
+~~Disabling the Method View in the run control can also help prevent the slowdown during execution.~~
 
 ---
 
-## [Reply #78] Benjamin Wohl (@benjaminwohl)
+## ~~[Reply #78] Benjamin Wohl (@benjaminwohl)~~
 *Posted: 2022-11-03T06:46:04.069Z*
 
 I was afraid this would be your answer. I was hoping for something less hands-on during method run.  
@@ -1072,22 +1072,22 @@ This is the latest version, so you may want to delete your current ‘\HAMILTON\
 
 Hi All,
 
-TL;DR - How do you version control your Hamilton methods?
+~~TL;DR - How do you version control your Hamilton methods?~~
 
-This might be a duplicate question so let me know and I can remove this reply.
+~~This might be a duplicate question so let me know and I can remove this reply.~~
 
-I was reading up on what I could find online about this topic (really only found this from Color: <https://eventscribe.com/2019/SLAS2019/fsPopup.asp?efp=V0lVQUNFWlA2OTg4&PosterID=175556&rnd=0.770741&mode=posterinfo>) but wanted to know what other people might be doing.
+~~I was reading up on what I could find online about this topic (really only found this from Color: <https://eventscribe.com/2019/SLAS2019/fsPopup.asp?efp=V0lVQUNFWlA2OTg4&PosterID=175556&rnd=0.770741&mode=posterinfo>) but wanted to know what other people might be doing.~~
 
-I was hoping for something like git (where I could create branches, merge, rebase, etc) but so far I’ve only be able to use it for maintaining a linear main branch for methods.
+~~I was hoping for something like git (where I could create branches, merge, rebase, etc) but so far I’ve only be able to use it for maintaining a linear main branch for methods.~~
 
 ---
 
-## [Reply #83] Luke Witt (@LukeWitt)
+## ~~[Reply #83] Luke Witt (@LukeWitt)~~
 *Posted: 2022-11-10T01:34:44.785Z*
 
-In this vein, trying to troubleshoot this error:
+~~In this vein, trying to troubleshoot this error:~~
 
-> 2022-11-09 17:29:39> HSLLabwrAccess : \_Method::HSLLabwrAccess::SortSequenceByProbeHeadWithPresort - start; i\_intProbeHeadConfiguration = 1  
+~~> 2022-11-09 17:29:39> HSLLabwrAccess : \_Method::HSLLabwrAccess::SortSequenceByProbeHeadWithPresort - start; i\_intProbeHeadConfiguration = 1  ~~
 > 2022-11-09 17:29:39> SYSTEM : Execute method - error; An error occurred while running Vector. The error description is: C:\Program Files (x86)\HAMILTON\Library\HSLLabwrAccess\HSLLabwrAccess.hsl(1042) : Invalid class string (0x23 - 0x2 - 0x39) ,  
 > 2022-11-09 17:29:39> HSLLabwrAccess : \_Method::HSLLabwrAccess::SortSequenceByProbeHeadWithPresort - complete with error; Error while creating the COM object Hamilton.ASW.SequenceSorting. Is this component installed and registered?
 
@@ -1105,9 +1105,9 @@ Yes, there is. I have uploaded it to the [Libraries folder](https://download.ham
 ## [Reply #85] Eric Sindelar (@EricSindelar_Hamilton)
 *Posted: 2022-11-10T14:44:47.991Z*
 
-At the same SLAS in 2019, there was a great solutions spotlight talk from a Hamilton customer on [Hamilton Code Management in a Globally Regulated, Multi-Developer Environment](https://eventscribe.com/2019/SLAS2019/fsPopup.asp?efp=V0lVQUNFWlA2OTg4&PresentationID=491167&rnd=0.31246&mode=presinfo). I found an online recording of it [here](https://cnpg.comparenetworks.com/358544-Hamilton-Code-Management-in-a-Globally-Regulated-Multi-Developer-Environment/).
+~~At the same SLAS in 2019, there was a great solutions spotlight talk from a Hamilton customer on [Hamilton Code Management in a Globally Regulated, Multi-Developer Environment](https://eventscribe.com/2019/SLAS2019/fsPopup.asp?efp=V0lVQUNFWlA2OTg4&PresentationID=491167&rnd=0.31246&mode=presinfo). I found an online recording of it [here](https://cnpg.comparenetworks.com/358544-Hamilton-Code-Management-in-a-Globally-Regulated-Multi-Developer-Environment/).~~
 
-I hope this helps!
+~~I hope this helps!~~
 
 ---
 
@@ -1226,171 +1226,171 @@ image559×652 18.6 KB](images/314_002_8e48f638b6a6db661364fed995eeac66cfeeba14.p
 ## [Reply #97] Stefan Golas (@Stefan)
 *Posted: 2022-11-17T18:57:32.594Z*
 
-Is there a way to modify liquid class properties programmatically? I am interested in creating a placeholder liquid class that I can write any values I want to and have this used to dynamically apply liquid handling parameters at runtime.
+~~Is there a way to modify liquid class properties programmatically? I am interested in creating a placeholder liquid class that I can write any values I want to and have this used to dynamically apply liquid handling parameters at runtime.~~
 
 ---
 
-## [Reply #98] Eric Sindelar (@EricSindelar_Hamilton)
+## ~~[Reply #98] Eric Sindelar (@EricSindelar_Hamilton)~~
 *Posted: 2022-11-17T19:20:21.979Z*
 
-Yes, you should be able to use the [Liquid Class library](https://download.hamiltonsupport.com/wl/?id=Rl8cnXAzZk5nJ0e4OMJ0QHEKIPLqkJ8H) that is posted to the Libraries folder. It has commands to set parameters for the aspirate and dispense.
+~~Yes, you should be able to use the [Liquid Class library](https://download.hamiltonsupport.com/wl/?id=Rl8cnXAzZk5nJ0e4OMJ0QHEKIPLqkJ8H) that is posted to the Libraries folder. It has commands to set parameters for the aspirate and dispense.~~
 
-[![image](images/314_001_56fb99c98edbf2fe7a3e1d604c3ff57e8ae2e1cb.png)
+~~[![image](images/314_001_56fb99c98edbf2fe7a3e1d604c3ff57e8ae2e1cb.png)~~
 
-image837×491 23.2 KB](images/314_001_56fb99c98edbf2fe7a3e1d604c3ff57e8ae2e1cb.png "image")
+~~image837×491 23.2 KB](images/314_001_56fb99c98edbf2fe7a3e1d604c3ff57e8ae2e1cb.png "image")~~
 
 ---
 
-## [Reply #99] Stefan Golas (@Stefan)
+## ~~[Reply #99] Stefan Golas (@Stefan)~~
 *Posted: 2022-11-17T19:20:55.102Z*
 
-Awesome thanks!
+~~Awesome thanks!~~
 
 ---
 
 ## [Reply #100] Luke Witt (@LukeWitt)
 *Posted: 2022-11-17T20:40:45.766Z*
 
-Working on putting together a deck loading prompt for folks and was wondering if there’s a way to pull the file path for the preview image of the labware from a labware on the deck
+~~Working on putting together a deck loading prompt for folks and was wondering if there’s a way to pull the file path for the preview image of the labware from a labware on the deck~~
 
-[![image](images/314_001_351bd696d4b1349ac759551e66dfed0a07513832_2_690x200.png)
+~~[![image](images/314_001_351bd696d4b1349ac759551e66dfed0a07513832_2_690x200.png)~~
 
-image892×259 74.7 KB](images/314_001_351bd696d4b1349ac759551e66dfed0a07513832_2_690x200.png "image")
+~~image892×259 74.7 KB](images/314_001_351bd696d4b1349ac759551e66dfed0a07513832_2_690x200.png "image")~~
 
-Would love to be able to show users exactly what plates they need to put on the deck by adding this picture to a dynamically populated prompt
+~~Would love to be able to show users exactly what plates they need to put on the deck by adding this picture to a dynamically populated prompt~~
 
 ---
 
-## [Reply #101] Kalpesh Gupta (@Kalpesh)
+## ~~[Reply #101] Kalpesh Gupta (@Kalpesh)~~
 *Posted: 2022-11-18T02:21:18.987Z*
 
-We use Bitbucket to control them and version them and its very easy to move between them
+~~We use Bitbucket to control them and version them and its very easy to move between them~~
 
 ---
 
-## [Reply #102] Benjamin Wohl (@benjaminwohl)
+## ~~[Reply #102] Benjamin Wohl (@benjaminwohl)~~
 *Posted: 2022-11-18T07:25:17.949Z*
 
-If I am not wrong then the DeckLoading library does this (might remember it wrong)  
-They do have a neat trick to lookup Track numbers of where the labware is placed, which I have used for my own loading submethod.
+~~If I am not wrong then the DeckLoading library does this (might remember it wrong)  ~~
+~~They do have a neat trick to lookup Track numbers of where the labware is placed, which I have used for my own loading submethod.~~
 
-<https://download.hamiltonsupport.com/wl/?id=x4h9EWHa4fvXuWnMSqAWYy7wWbUseHLt&path=Deck%20Loading%20Instructions%20V6.8%20210802.pkg&mode=grid>
+~~<https://download.hamiltonsupport.com/wl/?id=x4h9EWHa4fvXuWnMSqAWYy7wWbUseHLt&path=Deck%20Loading%20Instructions%20V6.8%20210802.pkg&mode=grid>~~
 
 ---
 
-## [Reply #103] Nick Healy (@NickHealy_Hamilton)
+## ~~[Reply #103] Nick Healy (@NickHealy_Hamilton)~~
 *Posted: 2022-11-23T18:56:45.160Z*
 
-[@LukeWitt](/u/lukewitt) and [@benjaminwohl](/u/benjaminwohl) - While the deck loading library is useful for many purposes, the generated loading dialogs for the carriers and their associated labware only retrieve the associated images of the carrier, and not the racks. The loading information for the racks is populated dynamically as text for each carrier.
+~~[@LukeWitt](/u/lukewitt) and [@benjaminwohl](/u/benjaminwohl) - While the deck loading library is useful for many purposes, the generated loading dialogs for the carriers and their associated labware only retrieve the associated images of the carrier, and not the racks. The loading information for the racks is populated dynamically as text for each carrier.~~
 
-That being said, I wrapped the code to retrieve the images from racks and templates (carriers) as a separate helper SMT function [here](https://download.hamiltonsupport.com/wl/?id=DJZ6kJeftO9AGW3pLMUSkMeYh5gSGe10). I ensured this works no matter where the image path is specified relative to the rack or template definition.
+~~That being said, I wrapped the code to retrieve the images from racks and templates (carriers) as a separate helper SMT function [here](https://download.hamiltonsupport.com/wl/?id=DJZ6kJeftO9AGW3pLMUSkMeYh5gSGe10). I ensured this works no matter where the image path is specified relative to the rack or template definition.~~
 
-Just supply the labware ID of the rack or template, and the function will output the full path of the image file, as long as there is an image specified in the labware definition (otherwise the function returns false).
+~~Just supply the labware ID of the rack or template, and the function will output the full path of the image file, as long as there is an image specified in the labware definition (otherwise the function returns false).~~
 
-[![image](images/314_001_f89152c91ec80d442a1a88d0d7781ac8f38550eb_2_690x335.png)
+~~[![image](images/314_001_f89152c91ec80d442a1a88d0d7781ac8f38550eb_2_690x335.png)~~
 
-image844×410 55.5 KB](images/314_001_f89152c91ec80d442a1a88d0d7781ac8f38550eb_2_690x335.png "image")
+~~image844×410 55.5 KB](images/314_001_f89152c91ec80d442a1a88d0d7781ac8f38550eb_2_690x335.png "image")~~
 
-Once the image file path is retrieved, it can be passed as an input parameter to a placeholder image in a custom dialog, to be populated dynamically.
+~~Once the image file path is retrieved, it can be passed as an input parameter to a placeholder image in a custom dialog, to be populated dynamically.~~
 
-[![image](images/314_002_95c0365555d918a77dbc4140c94f5b103ffa7e7d_2_690x256.png)
+~~[![image](images/314_002_95c0365555d918a77dbc4140c94f5b103ffa7e7d_2_690x256.png)~~
 
-image1156×430 106 KB](images/314_002_95c0365555d918a77dbc4140c94f5b103ffa7e7d_2_690x256.png "image")
+~~image1156×430 106 KB](images/314_002_95c0365555d918a77dbc4140c94f5b103ffa7e7d_2_690x256.png "image")~~
 
-Hope this helps.
+~~Hope this helps.~~
 
--Nick
+~~-Nick~~
 
 ---
 
-## [Reply #104] LordNorm (@LordNorm)
+## ~~[Reply #104] LordNorm (@LordNorm)~~
 *Posted: 2022-11-28T19:14:38.429Z*
 
-Has anyone ever needed Venus to pull an environment variable from the PC, and if so, is there an easy way to bind this value to a string in Venus? Specifically, we want to add an API key as an env variable on Windows for security purposes, and need to add the key as a request header before sending an HTTP POST command.
+~~Has anyone ever needed Venus to pull an environment variable from the PC, and if so, is there an easy way to bind this value to a string in Venus? Specifically, we want to add an API key as an env variable on Windows for security purposes, and need to add the key as a request header before sending an HTTP POST command.~~
 
-Related to this, does anyone know how to have HSL return the computer name of the machine its running on?
+~~Related to this, does anyone know how to have HSL return the computer name of the machine its running on?~~
 
-Any advice appreciated!
+~~Any advice appreciated!~~
 
 ---
 
-## [Reply #105] Nick Healy (@NickHealy_Hamilton)
+## ~~[Reply #105] Nick Healy (@NickHealy_Hamilton)~~
 *Posted: 2022-11-28T23:03:03.836Z*
 
-[@LordNorm](/u/lordnorm) - Whenever I need to track variables or parameters from run to run, local to the PC, I will store the values of interest in a file, and read/write to that file at runtime. This is the simplest and most straightforward approach for tracking any variable that exceeds the scope of a run. However, for values stored in the Windows registry, there are other techniques and libraries out there that can interact with Windows to directly achieve some of the specific functionality you are looking for here.
+~~[@LordNorm](/u/lordnorm) - Whenever I need to track variables or parameters from run to run, local to the PC, I will store the values of interest in a file, and read/write to that file at runtime. This is the simplest and most straightforward approach for tracking any variable that exceeds the scope of a run. However, for values stored in the Windows registry, there are other techniques and libraries out there that can interact with Windows to directly achieve some of the specific functionality you are looking for here.~~
 
-I am not sure about custom environmental variables, but most or all default Windows environmental variables are stored as values in the Windows registry and there are HSL library functions that can read values from the windows registry. You just need to know the node within the registry that value resides. Note, **I do not recommend dynamically updating registry values through VENUS**. Improper code/use can corrupt your local Windows install and leave you with larger issues than troubleshooting your method. Reading registry values is harmless though, and can be done with the Windows library of HSL extensions (installer [here](https://download.hamiltonsupport.com/wl/?id=NyQVLxtYwC1fZE8cgOzRMgCUlt5DerVH)).
+~~I am not sure about custom environmental variables, but most or all default Windows environmental variables are stored as values in the Windows registry and there are HSL library functions that can read values from the windows registry. You just need to know the node within the registry that value resides. Note, **I do not recommend dynamically updating registry values through VENUS**. Improper code/use can corrupt your local Windows install and leave you with larger issues than troubleshooting your method. Reading registry values is harmless though, and can be done with the Windows library of HSL extensions (installer [here](https://download.hamiltonsupport.com/wl/?id=NyQVLxtYwC1fZE8cgOzRMgCUlt5DerVH)).~~
 
-In the instance of the computer name, that is stored in the registry under the following node:
+~~In the instance of the computer name, that is stored in the registry under the following node:~~
 
-[![image](images/314_001_2c93313033a95f806a7d86553441cb3af79aff42.png)
+~~[![image](images/314_001_2c93313033a95f806a7d86553441cb3af79aff42.png)~~
 
-image929×281 20.2 KB](images/314_001_2c93313033a95f806a7d86553441cb3af79aff42.png "image")
+~~image929×281 20.2 KB](images/314_001_2c93313033a95f806a7d86553441cb3af79aff42.png "image")~~
 
-Using the parameter 3 to specify the root ‘HKEY\_LOCAL\_MACHINE’ (this is documented in the library help file) the GetRegistryValue function of the Windows library can be used as shown below:
+~~Using the parameter 3 to specify the root ‘HKEY\_LOCAL\_MACHINE’ (this is documented in the library help file) the GetRegistryValue function of the Windows library can be used as shown below:~~
 
-[![image](images/314_002_10ffde92ae99e32438ecdb33e8e1091ce4043227.png)
+~~[![image](images/314_002_10ffde92ae99e32438ecdb33e8e1091ce4043227.png)~~
 
-image770×143 12.6 KB](images/314_002_10ffde92ae99e32438ecdb33e8e1091ce4043227.png "image")
+~~image770×143 12.6 KB](images/314_002_10ffde92ae99e32438ecdb33e8e1091ce4043227.png "image")~~
 
-Hope this helps!
+~~Hope this helps!~~
 
--Nick
+~~-Nick~~
 
 ---
 
-## [Reply #106] Me (@luisvillaautomata)
+## ~~[Reply #106] Me (@luisvillaautomata)~~
 *Posted: 2022-11-29T00:59:15.540Z*
 
-Is there a DelRegistryValue HSL Library function?
+~~Is there a DelRegistryValue HSL Library function?~~
 
-You know… for funsies.
+~~You know… for funsies.~~
 
 ---
 
-## [Reply #107] LordNorm (@LordNorm)
+## ~~[Reply #107] LordNorm (@LordNorm)~~
 *Posted: 2022-11-29T16:09:44.452Z*
 
-Awesome! Thanks so much for the reply. Not planning on updating any registry values, just reading custom values stored there.
+~~Awesome! Thanks so much for the reply. Not planning on updating any registry values, just reading custom values stored there.~~
 
 ---
 
-## [Reply #108] Nick Healy (@NickHealy_Hamilton)
+## ~~[Reply #108] Nick Healy (@NickHealy_Hamilton)~~
 *Posted: 2022-11-29T16:54:29.939Z*
 
-To my knowledge, there is not a programmed/available HSL call to delete registry entries. Sorry to spoil the fun.
+~~To my knowledge, there is not a programmed/available HSL call to delete registry entries. Sorry to spoil the fun.~~
 
--Nick
+~~-Nick~~
 
 ---
 
-## [Reply #109] Benjamin Wohl (@benjaminwohl)
+## ~~[Reply #109] Benjamin Wohl (@benjaminwohl)~~
 *Posted: 2022-11-30T14:10:25.579Z*
 
-Thank you Nick, very useful ![:slight_smile:](https://labautomation.io/images/emoji/twitter/slight_smile.png?v=12 ":slight_smile:")
+~~Thank you Nick, very useful ![:slight_smile:](https://labautomation.io/images/emoji/twitter/slight_smile.png?v=12 ":slight_smile:")~~
 
 ---
 
-## [Reply #110] Fernando (@FEPrecedeBio)
+## ~~[Reply #110] Fernando (@FEPrecedeBio)~~
 *Posted: 2022-12-08T21:00:19.776Z*
 
-[@LordNorm](/u/lordnorm) I used scripting in the past inside an HSL code . In this example it will retrieve the value of the PATH defined in the environment
+~~[@LordNorm](/u/lordnorm) I used scripting in the past inside an HSL code . In this example it will retrieve the value of the PATH defined in the environment~~
 
-```
-     objShell.CreateObject("WScript.Shell");      
-     strValue = objShell.ExpandEnvironmentStrings("%PATH%");       
-     objShell.ReleaseObject();
-```
+~~```~~
+~~     objShell.CreateObject("WScript.Shell");      ~~
+~~     strValue = objShell.ExpandEnvironmentStrings("%PATH%");       ~~
+~~     objShell.ReleaseObject();~~
+~~```~~
 
-You can define objShell as an Object and strValue outside the HSL  
-Hope this helps
+~~You can define objShell as an Object and strValue outside the HSL  ~~
+~~Hope this helps~~
 
 ---
 
-## [Reply #111] Stefan Golas (@Stefan)
+## ~~[Reply #111] Stefan Golas (@Stefan)~~
 *Posted: 2022-12-16T04:42:20.474Z*
 
-Would anyone from Hamilton be able to post the Inheco ODTC library in the libraries folder?
+~~Would anyone from Hamilton be able to post the Inheco ODTC library in the libraries folder?~~
 
 ![](images/314_001_a655ddcdf9c0b9b1ed48a2d997a607482c5b2c35.png)
 [Hamilton](https://download.hamiltonsupport.com/wl/?id=VQY0XAzTfcT7KY29A1YJtZVFwZ7GMOO2&path=Hamilton%20Libraries&mode=grid)

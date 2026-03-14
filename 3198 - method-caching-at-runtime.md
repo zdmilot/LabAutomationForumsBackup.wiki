@@ -26,74 +26,74 @@ Brad
 
 ---
 
-## [Reply #2] Will Turman (@WillTurman)
+## ~~[Reply #2] Will Turman (@WillTurman)~~
 *Posted: 2024-03-16T19:41:46.153Z*
 
-> That leads me to believe that some (or all?) of the method is cached on the local machine at runtime.
+~~> That leads me to believe that some (or all?) of the method is cached on the local machine at runtime.~~
 
-Run control compiles the method and any method dependencies at runtime.
+~~Run control compiles the method and any method dependencies at runtime.~~
 
-- This compilation process performs the syntax checking when a method is launched/loaded in Run Control.
-- Many HSL libraries have #ifndef / #ifdef preprocessor directives that define library include dependencies to be loaded only at runtime. The HSLSeqLibrary implements these were the interface is defined when not at runtime, and the HSLStrLib is included when runtime is detected.
+~~- This compilation process performs the syntax checking when a method is launched/loaded in Run Control.~~
+~~- Many HSL libraries have #ifndef / #ifdef preprocessor directives that define library include dependencies to be loaded only at runtime. The HSLSeqLibrary implements these were the interface is defined when not at runtime, and the HSLStrLib is included when runtime is detected.~~
 
-```
-#ifdef HSL_RUNTIME
-<interface function definiitons>
-#endif
+~~```~~
+~~#ifdef HSL_RUNTIME~~
+~~<interface function definiitons>~~
+~~#endif~~
 
-#ifdef HSL_RUNTIME
-#ifndef __HSLStrLib_hsl__
-#include "HSLStrLib.hsl"
-#endif
-```
+~~#ifdef HSL_RUNTIME~~
+~~#ifndef __HSLStrLib_hsl__~~
+~~#include "HSLStrLib.hsl"~~
+~~#endif~~
+~~```~~
 
-- This compilation is also why any changes in .hsl files aren’t recognized without closing and relaunching Run Control. Run Control prevents updates to Method or Sub-Method files when Run Control is launched from the Method Editor.
-- The runtime (or not) preprocessors implemented may make it necessary to right-click the Toolbox and select Add/Remove > Library to load updates made to .hsl files.
+~~- This compilation is also why any changes in .hsl files aren’t recognized without closing and relaunching Run Control. Run Control prevents updates to Method or Sub-Method files when Run Control is launched from the Method Editor.~~
+~~- The runtime (or not) preprocessors implemented may make it necessary to right-click the Toolbox and select Add/Remove > Library to load updates made to .hsl files.~~
 
-Essentially, the method and all of its dependencies are loaded when a method is selected and passes the compilation and syntax checking functions in Run Control - at that point, it has compiled everything it needs to execute to completion, assuming it can still access any non-local locations as needed for input files referenced or output files generated during a method.
+~~Essentially, the method and all of its dependencies are loaded when a method is selected and passes the compilation and syntax checking functions in Run Control - at that point, it has compiled everything it needs to execute to completion, assuming it can still access any non-local locations as needed for input files referenced or output files generated during a method.~~
 
 ---
 
-## [Reply #3] Will Turman (@WillTurman)
+## ~~[Reply #3] Will Turman (@WillTurman)~~
 *Posted: 2024-03-16T19:58:53.011Z*
 
-To see everything that is loaded / compiled for the execution of a method with Run Control
+~~To see everything that is loaded / compiled for the execution of a method with Run Control~~
 
-- In the Trace file: Enable *List Used Files* in the System Configuration Editor.  
+~~- In the Trace file: Enable *List Used Files* in the System Configuration Editor.  ~~
 
-  [![Screenshot 2024-03-16 at 3.54.44 PM](images/3198_001_31a877398e106508feaa7e690a49a5f081430e65.png)
+~~  [![Screenshot 2024-03-16 at 3.54.44 PM](images/3198_001_31a877398e106508feaa7e690a49a5f081430e65.png)~~
 
-  Screenshot 2024-03-16 at 3.54.44 PM744×531 22.9 KB](images/3198_001_31a877398e106508feaa7e690a49a5f081430e65.png "Screenshot 2024-03-16 at 3.54.44 PM")
-- In Run Control: Enable the HSL Debugger with the Hamilton Support Software. In Run Control the files will be listed in the left hand side of the HSL Debugger Window  
+~~  Screenshot 2024-03-16 at 3.54.44 PM744×531 22.9 KB](images/3198_001_31a877398e106508feaa7e690a49a5f081430e65.png "Screenshot 2024-03-16 at 3.54.44 PM")~~
+~~- In Run Control: Enable the HSL Debugger with the Hamilton Support Software. In Run Control the files will be listed in the left hand side of the HSL Debugger Window  ~~
 
-  [![Screenshot 2024-03-16 at 3.57.43 PM](images/3198_002_26e51923bbe7f1849de16ff443132ba49d895e16_2_690x352.png)
+~~  [![Screenshot 2024-03-16 at 3.57.43 PM](images/3198_002_26e51923bbe7f1849de16ff443132ba49d895e16_2_690x352.png)~~
 
-  Screenshot 2024-03-16 at 3.57.43 PM1127×575 67.8 KB](images/3198_002_26e51923bbe7f1849de16ff443132ba49d895e16_2_690x352.png "Screenshot 2024-03-16 at 3.57.43 PM")
+~~  Screenshot 2024-03-16 at 3.57.43 PM1127×575 67.8 KB](images/3198_002_26e51923bbe7f1849de16ff443132ba49d895e16_2_690x352.png "Screenshot 2024-03-16 at 3.57.43 PM")~~
 
 ---
 
-## [Reply #4] Brad  M. (@Brad)
+## ~~[Reply #4] Brad  M. (@Brad)~~
 *Posted: 2024-03-16T21:48:31.119Z*
 
-Thanks [@WillTurman](/u/willturman), this is really helpful info!
+~~Thanks [@WillTurman](/u/willturman), this is really helpful info!~~
 
 ---
 
-## [Reply #5] cbcbcbc (@cbcbcbc)
+## ~~[Reply #5] cbcbcbc (@cbcbcbc)~~
 *Posted: 2024-03-28T13:38:34.279Z*
 
-[@Brad](/u/brad) I’m curious, are you storing everything on your NAS or just the .med?
+~~[@Brad](/u/brad) I’m curious, are you storing everything on your NAS or just the .med?~~
 
 ---
 
-## [Reply #6] Brad  M. (@Brad)
+## ~~[Reply #6] Brad  M. (@Brad)~~
 *Posted: 2024-04-12T00:36:26.649Z*
 
-I dropped the ball on this.
+~~I dropped the ball on this.~~
 
-On system PC:  
-Stock libraries installed with VENUS, drivers  
-LCs  
+~~On system PC:  ~~
+~~Stock libraries installed with VENUS, drivers  ~~
+~~LCs  ~~
 Deck files (lay, res)  
 Labware
 

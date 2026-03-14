@@ -29,36 +29,36 @@ EDIT: Solved, it’s in HSLAppsLib::StrConvertToNumber
 
 ---
 
-## [Reply #2] Eric Sindelar (@EricSindelar_Hamilton)
+## ~~[Reply #2] Eric Sindelar (@EricSindelar_Hamilton)~~
 *Posted: 2022-10-10T14:15:38.626Z*
 
-Hi Stefan,
+~~Hi Stefan,~~
 
-The HSL Core library that is part of the HSL Extensions installer also includes a ConvertToInteger function. The HSL String library command StrIVal performs a similar function.
+~~The HSL Core library that is part of the HSL Extensions installer also includes a ConvertToInteger function. The HSL String library command StrIVal performs a similar function.~~
 
--Eric
+~~-Eric~~
 
 ---
 
-## [Reply #3] William Cunningham (@WilliamCham_Hamilton)
+## ~~[Reply #3] William Cunningham (@WilliamCham_Hamilton)~~
 *Posted: 2022-10-10T15:19:12.413Z*
 
-Hello [@Stefan](/u/stefan),
+~~Hello [@Stefan](/u/stefan),~~
 
-While we have multiple libraries with some of these conversions, the HSL String Library contains all of our data type conversion functions:
+~~While we have multiple libraries with some of these conversions, the HSL String Library contains all of our data type conversion functions:~~
 
-- **StrAsciiToStr**: Converts ASCII integer value to a String
-- **StrFStr**: Converts a Float to a String
-- **StrFStrEx**: Converts a Float to a String with the option for language specific decimal symbol and number of significant figures
-- **StrFVal**: Converts a String to a Float
-- **StrHexIStr**: Converts an Integer into a Hexadecimal Character String
-- **StrIStr**: Converts an Integer into a String
-- **StrIVal**: Converts a String into an Integer
-- **StrStrToAscii**: Converts a String character into an ASCII integer value
+- ~~**StrAsciiToStr**: Converts ASCII integer value to a String~~
+- ~~**StrFStr**: Converts a Float to a String~~
+- ~~**StrFStrEx**: Converts a Float to a String with the option for language specific decimal symbol and number of significant figures~~
+- ~~**StrFVal**: Converts a String to a Float~~
+- ~~**StrHexIStr**: Converts an Integer into a Hexadecimal Character String~~
+- ~~**StrIStr**: Converts an Integer into a String~~
+- ~~**StrIVal**: Converts a String into an Integer~~
+- ~~**StrStrToAscii**: Converts a String character into an ASCII integer value~~
 
-As a note, VECTOR does not have CHAR or BOOL data types. CHAR are just STR and BOOL are just INT.
+~~As a note, VECTOR does not have CHAR or BOOL data types. CHAR are just STR and BOOL are just INT.~~
 
-~William
+~~\~William~~
 
 ---
 
@@ -84,10 +84,10 @@ In the meantime, if you wouldn’t mind elaborating just a bit on the context or
 
 ---
 
-## [Reply #6] Nick Healy (@NickHealy_Hamilton)
+## ~~[Reply #6] Nick Healy (@NickHealy_Hamilton)~~
 *Posted: 2023-01-09T18:45:45.039Z*
 
-![](images/547_001_48.png) bdunk17:
+~~![](images/547_001_48.png) bdunk17:~~
 
 > Does HSL offer any std equivalent libraries that provide the user dynamic/associative containers?
 
@@ -101,20 +101,20 @@ Further discussion adjacent to this topic and VENUS data structures can be found
 
 ![](images/547_002_48.png) bdunk17:
 
-> Does the static keyword assign a variable to a constant memory location?
+> ~~Does the static keyword assign a variable to a constant memory location?~~
 
-If you are referring to the HSL keyword used when declaring static variables, objects or functions, that actually doesn’t have any bearing on their memory allocation. In HSL, ‘static’ dictates that the object or function will not be exported and/or visible outside of the HSL file (library) in which it is declared and used, and is essentially kept local.
+~~If you are referring to the HSL keyword used when declaring static variables, objects or functions, that actually doesn't have any bearing on their memory allocation. In HSL, 'static' dictates that the object or function will not be exported and/or visible outside of the HSL file (library) in which it is declared and used, and is essentially kept local.~~
 
-When using method editor to create SMT libraries, this is the same as designating the function visibility as ‘Exported’, so that methods and libraries which include that library can access the function for use at the various levels the library is called.
+~~When using method editor to create SMT libraries, this is the same as designating the function visibility as 'Exported', so that methods and libraries which include that library can access the function for use at the various levels the library is called.~~
 
-[![image](images/547_003_e70cb52e4594b0b1d8e36e244934e2ac5e10c574_2_690x94.png)
+~~[![image](images/547_003_e70cb52e4594b0b1d8e36e244934e2ac5e10c574_2_690x94.png)~~
 
-image932×128 26.3 KB](images/547_003_e70cb52e4594b0b1d8e36e244934e2ac5e10c574_2_690x94.png "image")
+~~image932×128 26.3 KB](images/547_003_e70cb52e4594b0b1d8e36e244934e2ac5e10c574_2_690x94.png "image")~~
 
-In VENUS, variable memory allocation is static.
+~~In VENUS, variable memory allocation is static.~~
 
-Hope this helps.
+~~Hope this helps.~~
 
--Nick
+~~-Nick~~
 
 ---
